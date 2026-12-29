@@ -125,9 +125,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .top nav a.on::after, .top nav a:hover::after { transform: none; }
 .top .mlogo img { height: 13px; }
 /* 휴대폰 첫 화면에서 머리띠는 사진과 색을 섞으므로(difference) 단추는 밖에 따로 띄운다 */
-.shr { position: fixed; z-index: 31; top: 10px; right: 16px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--ink); border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer; transition: background .25s var(--ease), color .25s var(--ease); }
+.shr { position: fixed; z-index: 31; top: 10px; right: 16px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--stage); color: var(--ink); cursor: pointer; transition: background .25s var(--ease); }
 .shr svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-@media (hover: hover) { .shr:hover { background: var(--ink); color: #fff; } }
+@media (hover: hover) { .shr:hover { background: #d9d5cd; } }
 .locked :is(.shr, .tabbar) { visibility: hidden; }
 
 /* ── 아래 탭바 ── */
@@ -314,7 +314,6 @@ a.it:hover .nm { text-decoration: underline; text-underline-offset: 4px; }
   .mark, .tf { display: none; }
   .mtop .top { background: transparent; mix-blend-mode: difference; }
   .mtop .top .mlogo img { filter: invert(1); }
-  .mtop .shr { border-color: #fff; }
   .ch.ab { padding-top: 0; }
   .ch.ab .ms { height: 100vh; height: 100svh; aspect-ratio: auto; }
   .pf { padding: 96px 20px 78px; }
