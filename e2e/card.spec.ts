@@ -15,6 +15,20 @@ test.describe('인트로', () => {
     await page.mouse.wheel(0, 700)
     await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(300)
   })
+  test('About 사진 위에 이름과 연락처가 있고, 공유하기는 원형 아이콘이다', async ({ page }) => {
+    await open(page)
+    const pf = page.locator('.pane .stage.on .pf')
+    await expect(pf).toContainText('김태경')
+    await expect(pf.getByRole('link', { name: '010-8371-3346' })).toHaveAttribute('href', 'tel:010-8371-3346')
+    await expect(pf.getByRole('link', { name: 'info@tkcnco.com' })).toHaveAttribute('href', 'mailto:info@tkcnco.com')
+    await expect(pf.getByRole('link', { name: 'www.tkcnco.com' })).toHaveAttribute('href', 'https://www.tkcnco.com')
+    const share = page.getByRole('button', { name: '공유하기' })
+    const box = (await share.boundingBox())!
+    expect(box.width).toBe(box.height)
+    await expect(share).toHaveText('')
+    await jump(page, '#note')
+    await expect(pf).toHaveCount(0)
+  })
   test('끝까지 두면 글자와 영상이 흐른 뒤 본문이 저절로 열린다', async ({ page }) => {
     await page.goto('/ceokim')
     await expect(page.locator('.ty .l')).toHaveText('CEO of', { timeout: 15_000 })
@@ -108,8 +122,7 @@ test('연락처 파일과 QR', async ({ page }) => {
   const r = await page.request.get('/ceokim/contact.vcf')
   expect(r.headers()['content-type']).toContain('text/vcard')
   const body = await r.text()
-  for (const s of ['BEGIN:VCARD\r\n', 'N:김;태경;;;', 'EMAIL:info@tkcnco.com', 'END:VCARD']) expect(body).toContain(s)
-  expect(body).not.toContain('TEL')
+  for (const s of ['BEGIN:VCARD\r\n', 'N:김;태경;;;', 'TEL;TYPE=WORK,VOICE:010-8371-3346', 'EMAIL:info@tkcnco.com', 'END:VCARD']) expect(body).toContain(s)
   await expect(page.locator('.qrbox svg path')).toHaveAttribute('d', /^M/)
 })
 

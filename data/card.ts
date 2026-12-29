@@ -1,11 +1,12 @@
 // 명함 내용은 이 파일 한 곳에서 고친다. phone 을 채우면 전화 칸이 나타나고, 비우면 숨는다.
 export const CARD = {
   name: '김태경',
+  nameEn: 'Kim Tae Kyoung',
   role: '대표',
   company: '태경씨앤코 주식회사',
   companyEn: 'TaeKyoung C&Co Inc.',
   tagline: '아이디어를 제품으로, 제품을 브랜드로',
-  phone: '',
+  phone: '010-8371-3346', // 회사 홈페이지에 공개된 번호
   email: 'info@tkcnco.com',
   web: 'https://www.tkcnco.com',
   addr1: '부산광역시 강서구 명지오션시티1로 173',

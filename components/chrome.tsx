@@ -25,7 +25,7 @@ export function SaveContact({ children }: { children: ReactNode }) {
 }
 
 /** 휴대폰은 공유 창을 열고, 공유 기능이 없는 브라우저는 주소를 복사한다 */
-export function ShareButton({ className, children }: { className?: string; children: ReactNode }) {
+export function ShareButton({ className, label, children }: { className?: string; label?: string; children: ReactNode }) {
   const { toast } = useShell()
   const share = async () => {
     if (navigator.share) {
@@ -44,7 +44,7 @@ export function ShareButton({ className, children }: { className?: string; child
     }
   }
   return (
-    <button type="button" className={className} onClick={share}>
+    <button type="button" className={className} aria-label={label} title={label} onClick={share}>
       {children}
     </button>
   )
@@ -69,11 +69,10 @@ export function Header() {
           ))}
         </nav>
       </header>
-      <ShareButton className="shr">
+      <ShareButton className="shr" label="공유하기">
         <Icon>
           <path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v8h14v-8" />
         </Icon>
-        공유하기
       </ShareButton>
     </>
   )

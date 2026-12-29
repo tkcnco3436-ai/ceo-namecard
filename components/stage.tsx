@@ -4,6 +4,7 @@ import { useState } from 'react'
 import type { PaneId, Photo } from '@/data/photos'
 import { cx } from '@/lib/cx'
 import { asset } from '@/lib/site'
+import { Profile } from './profile'
 import { useShell } from './shell'
 
 const src = (p: Photo, w: number) => asset(`/img/look/${p.name}-${w}.webp`)
@@ -14,6 +15,19 @@ export function Stage({ id, photos, inline, eager }: { id: PaneId; photos: Photo
   const [k, setK] = useState(0)
   const on = inline || pane === id
   const move = (d: number) => setK((v) => (v + d + photos.length) % photos.length)
+  const pager = photos.length > 1 && (
+    <div className="cnt" role="group" aria-label="사진 넘기기">
+      <button type="button" onClick={() => move(-1)} aria-label="이전 사진">
+        ‹
+      </button>
+      <span>
+        <b>{k + 1}</b> / {photos.length}
+      </span>
+      <button type="button" onClick={() => move(1)} aria-label="다음 사진">
+        ›
+      </button>
+    </div>
+  )
   return (
     <div className={cx('stage', inline && 'ms', on && 'on')} inert={!on}>
       <div className="big">
@@ -30,19 +44,7 @@ export function Stage({ id, photos, inline, eager }: { id: PaneId; photos: Photo
           />
         ))}
       </div>
-      {photos.length > 1 && (
-        <div className="cnt" role="group" aria-label="사진 넘기기">
-          <button type="button" onClick={() => move(-1)} aria-label="이전 사진">
-            ‹
-          </button>
-          <span>
-            <b>{k + 1}</b> / {photos.length}
-          </span>
-          <button type="button" onClick={() => move(1)} aria-label="다음 사진">
-            ›
-          </button>
-        </div>
-      )}
+      {id === 'about' ? <Profile pager={pager} /> : pager}
     </div>
   )
 }

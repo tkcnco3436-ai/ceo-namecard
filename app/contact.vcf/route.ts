@@ -11,7 +11,7 @@ export function GET() {
     `FN:${CARD.name}`,
     `ORG:${CARD.company}`,
     `TITLE:${CARD.role}`,
-    CARD.phone && `TEL;TYPE=CELL:${CARD.phone}`,
+    CARD.phone && `TEL;TYPE=WORK,VOICE:${CARD.phone}`,
     `EMAIL:${CARD.email}`,
     `URL:${CARD.web}`,
     `ADR;TYPE=WORK:;;${CARD.addr1} ${CARD.addr2};;;;대한민국`,
