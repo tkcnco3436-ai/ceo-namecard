@@ -99,20 +99,21 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .cnt button { width: 30px; height: 30px; border: 0; border-radius: 4px; background: none; color: #fff; font-size: 20px; line-height: 1; cursor: pointer; transition: background .2s; }
 .cnt button:hover { background: rgba(255, 255, 255, .18); }
 
-/* 이름과 연락처 — About 사진 아래쪽 */
-.pf { position: absolute; z-index: 2; inset: auto 0 0; padding: 120px 28px 28px; background: linear-gradient(to top, rgba(12, 12, 12, .82), rgba(12, 12, 12, .66) 52%, rgba(12, 12, 12, 0)); color: #fff; }
+/* 이름과 연락처 — About 사진 아래쪽. 밝기 네 단계: 이름 > 연락처 > 직함 · 주소 > 항목 이름 */
+.pf { --p1: #fff; --p2: #e4dfd6; --p3: #c3bcb0; --p4: #a8a195; position: absolute; z-index: 2; inset: auto 0 0; padding: 120px 28px 28px; background: linear-gradient(to top, rgba(12, 12, 12, .88), rgba(12, 12, 12, .8) 60%, rgba(12, 12, 12, .62) 80%, rgba(12, 12, 12, .2) 93%, rgba(12, 12, 12, 0)); color: var(--p2); }
 .pf-h { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
-.pf-n { font-size: 32px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
-.pf-n span { margin-left: 6px; font-family: var(--serif); font-size: 26px; font-weight: 400; letter-spacing: 0; white-space: nowrap; }
-.pf-r { margin-top: 6px; font-size: 16px; line-height: 1.5; }
-.pf .cnt { position: static; flex: none; transform: none; margin-right: -6px; }
-.pf dl { display: grid; grid-template-columns: auto 1fr; column-gap: 40px; margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .38); font-size: 16px; line-height: 1.5; }
+.pf-n { color: var(--p1); font-size: 32px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.pf-n span { margin-left: 6px; color: var(--p3); font-family: var(--serif); font-size: 26px; font-weight: 400; letter-spacing: 0; white-space: nowrap; }
+.pf-r { margin-top: 6px; color: var(--p3); font-size: 16px; line-height: 1.5; }
+.pf .cnt { position: static; flex: none; transform: none; margin-right: -6px; background: none; backdrop-filter: none; color: var(--p3); }
+.pf .cnt :is(b, button) { color: var(--p2); }
+.pf dl { display: grid; grid-template-columns: auto 1fr; column-gap: 40px; margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(228, 223, 214, .24); font-size: 16px; line-height: 1.5; }
 .pf dl > div { display: grid; grid-template-columns: 64px 1fr; padding: 5px 0; }
-.pf dt { color: rgba(255, 255, 255, .78); }
-.pf dd { font-variant-numeric: tabular-nums; word-break: keep-all; }
+.pf dt { color: var(--p4); }
+.pf dd { color: var(--p3); font-variant-numeric: tabular-nums; word-break: keep-all; }
 .pf dd span { display: inline-block; }
-.pf a { color: inherit; text-decoration: none; }
-.pf a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pf a { color: var(--p2); font-weight: 500; text-decoration: none; transition: color .2s; }
+.pf a:hover { color: var(--p1); text-decoration: underline; text-underline-offset: 4px; }
 
 /* ── 머리띠 · 공유하기 ── */
 .mark { position: fixed; z-index: 20; top: 24px; left: 28px; display: flex; align-items: center; gap: 8px; }
