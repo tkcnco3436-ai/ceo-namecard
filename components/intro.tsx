@@ -118,7 +118,7 @@ export function Intro() {
     }
     const step = (now: number) => {
       if (!auto) return
-      const dt = Math.min(0.1, (now - autoLast) / 1000)
+      const dt = clamp((now - autoLast) / 1000, 0, 0.1) // 첫 프레임 시각은 시작 시각보다 이를 수 있다
       autoLast = now
       if (cur < HOLD) {
         if (!iv.paused) iv.pause()

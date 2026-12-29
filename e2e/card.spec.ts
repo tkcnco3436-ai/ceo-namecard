@@ -21,6 +21,11 @@ test.describe('인트로', () => {
     await expect.poll(() => page.locator('.intro video').evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 9000 }).toBeGreaterThan(1)
     await expect(page.locator('.intro')).toBeHidden({ timeout: 32_000 })
   })
+  test('첫 프레임 시각이 시작 시각보다 일러도 멈추지 않는다', async ({ page }) => {
+    await page.addInitScript(() => { const now = performance.now.bind(performance); performance.now = () => now() + 40 })
+    await page.goto('/ceokim')
+    await expect(page.locator('.ty .l')).toHaveText("I'm", { timeout: 8000 })
+  })
   test('스크롤하면 손으로 넘기고, 끝까지 내리면 들어간다', async ({ page }) => {
     await page.goto('/ceokim')
     await page.waitForTimeout(300)
