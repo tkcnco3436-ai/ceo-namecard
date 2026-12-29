@@ -3,9 +3,10 @@
 import { useState } from 'react'
 import type { PaneId, Photo } from '@/data/photos'
 import { cx } from '@/lib/cx'
+import { asset } from '@/lib/site'
 import { useShell } from './shell'
 
-const src = (p: Photo, w: number) => `/img/look/${p.name}-${w}.webp`
+const src = (p: Photo, w: number) => asset(`/img/look/${p.name}-${w}.webp`)
 
 /** 큰 사진 한 판. PC 는 왼쪽에 고정해 장마다 바꾸고(inline 없음), 휴대폰은 장마다 글 위에 놓는다(inline) */
 export function Stage({ id, photos, inline, eager }: { id: PaneId; photos: Photo[]; inline?: boolean; eager?: boolean }) {

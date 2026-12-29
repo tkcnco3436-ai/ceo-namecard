@@ -6,7 +6,7 @@
 
 ```bash
 npm install
-npm run dev        # http://localhost:3450
+npm run dev        # http://localhost:3450/ceokim
 npm run build && npm start
 ```
 
@@ -37,6 +37,8 @@ npm run build && npm test   # Playwright — 인트로 · 메뉴 · 상품 · �
 
 ## 배포
 
-Vercel 에서 이 저장소를 그대로 가져오면 된다. 따로 넣을 비밀 값은 없다. 직접 산 도메인을 쓰면 `NEXT_PUBLIC_SITE_URL` 에 그 주소를 적는다.
+`main` 에 올리면 Vercel 이 배포한다. 따로 넣을 비밀 값은 없다.
+
+사람이 보는 주소는 <https://www.tkcnco.com/ceokim> 이다. 회사 홈페이지의 `next.config.ts` 가 `/ceokim` 요청을 이 앱으로 넘긴다(rewrites). 주소를 바꾸려면 `lib/site.ts` 와 홈페이지 설정을 함께 고친다.
 
 글꼴 Pretendard · Instrument Serif · Bodoni Moda 는 모두 SIL OFL 1.1. 사진 · 영상 · 로고는 태경씨앤코의 것으로, 허락 없이 쓸 수 없다.

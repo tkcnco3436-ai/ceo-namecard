@@ -21,5 +21,5 @@ export default defineConfig({
   workers: 5,
   reporter: [['list']],
   use: { baseURL: 'http://127.0.0.1:3451', locale: 'ko-KR', viewport: { width: 1440, height: 900 }, channel: executablePath ? undefined : 'chromium', launchOptions: { executablePath } },
-  webServer: { command: 'npx next start -p 3451', url: 'http://127.0.0.1:3451', reuseExistingServer: false, timeout: 30_000 },
+  webServer: { command: 'npx next start -p 3451', url: 'http://127.0.0.1:3451/ceokim', reuseExistingServer: false, timeout: 30_000 },
 })

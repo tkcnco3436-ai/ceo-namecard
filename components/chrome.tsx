@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react'
 import { CARD, kakaoMap } from '@/data/card'
 import { cx } from '@/lib/cx'
+import { SITE, asset } from '@/lib/site'
 import { useShell, type ChapterId } from './shell'
 
 const NAV: [ChapterId, string][] = [['about', 'About'], ['note', 'Note'], ['brands', 'Brands'], ['press', 'Press'], ['contact', 'Contact']]
@@ -17,7 +18,7 @@ const Icon = ({ children }: { children: ReactNode }) => (
 export function SaveContact({ children }: { children: ReactNode }) {
   const { toast } = useShell()
   return (
-    <a href="/contact.vcf" download={`${CARD.name}.vcf`} onClick={() => toast('연락처 파일을 내려받았습니다')}>
+    <a href={asset('/contact.vcf')} download={`${CARD.name}.vcf`} onClick={() => toast('연락처 파일을 내려받았습니다')}>
       {children}
     </a>
   )
@@ -27,17 +28,16 @@ export function SaveContact({ children }: { children: ReactNode }) {
 export function ShareButton({ className, children }: { className?: string; children: ReactNode }) {
   const { toast } = useShell()
   const share = async () => {
-    const url = location.origin + location.pathname
     if (navigator.share) {
       try {
-        await navigator.share({ title: `${CARD.name} ${CARD.role} · ${CARD.company}`, text: `${CARD.name} ${CARD.role} 명함`, url })
+        await navigator.share({ title: `${CARD.name} ${CARD.role} · ${CARD.company}`, text: `${CARD.name} ${CARD.role} 명함`, url: SITE })
         return
       } catch (e) {
         if ((e as DOMException).name === 'AbortError') return // 사용자가 공유 창을 닫음
       }
     }
     try {
-      await navigator.clipboard.writeText(url)
+      await navigator.clipboard.writeText(SITE)
       toast('명함 주소를 복사했습니다')
     } catch {
       toast('공유하지 못했습니다')
@@ -55,11 +55,11 @@ export function Header() {
   return (
     <>
       <div className="mark">
-        <img src="/img/logo.svg" alt="taekyoung" />
+        <img src={asset('/img/logo.svg')} alt="taekyoung" />
       </div>
       <header className="top">
         <a className="mlogo" href="#about">
-          <img src="/img/logo.svg" alt="taekyoung" />
+          <img src={asset('/img/logo.svg')} alt="taekyoung" />
         </a>
         <nav className="nv" aria-label="장">
           {NAV.map(([id, label]) => (

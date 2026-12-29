@@ -1,5 +1,6 @@
 import data from '@/data/shop.json'
 import { BRANDS, COUPANG } from '@/data/brands'
+import { asset } from './site'
 
 type Raw = (typeof data)['mall'][number] | (typeof data)['store'][number]
 export type Offer = { price: number; was: number; off: number; ship: string }
@@ -16,8 +17,8 @@ const toItem = (o: Raw): Item => ({
   name: shortName(o.name),
   // 다른 회사 제품이면 만든 곳을 함께 적는다
   note: o.note ? (o.maker && !o.maker.includes('곡간') ? `${o.maker} · ` : '') + o.note : '',
-  img: o.img,
-  hover: o.img2,
+  img: asset(o.img),
+  hover: o.img2 && asset(o.img2),
   price: o.price,
   was: o.was,
   off: o.off,
@@ -29,7 +30,7 @@ const accessoryLast = (a: Item[]) => [...a].sort((x, y) => Number(x.title.includ
 const packOf = (word: string): PackRow[] =>
   data.yozm
     .filter((o) => o.name.includes(word))
-    .map((o) => ({ qty: Number(o.name.match(/(\d+)개$/)?.[1] ?? 1), url: o.url, img: o.img, price: o.price, was: o.was, off: o.off, ship: shipping(o.ship, o.free) }))
+    .map((o) => ({ qty: Number(o.name.match(/(\d+)개$/)?.[1] ?? 1), url: o.url, img: asset(o.img), price: o.price, was: o.was, off: o.off, ship: shipping(o.ship, o.free) }))
     .sort((a, b) => a.qty - b.qty)
 
 const jerky = packOf('육포')

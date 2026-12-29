@@ -1,12 +1,12 @@
 import { expect, test, type Page } from '@playwright/test'
 
 const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }
-const open = (p: Page, q = '?enter') => p.goto('/' + q)
+const open = (p: Page, q = '?enter') => p.goto('/ceokim' + q)
 const jump = (p: Page, sel: string) => p.evaluate((s) => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, document.querySelector(s)!.getBoundingClientRect().top + scrollY) }, sel)
 
 test.describe('인트로', () => {
   test('저절로 재생되고, 들어가기를 누르면 본문이 열린다', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/ceokim')
     await expect(page.getByRole('button', { name: '영상 멈춤' })).toBeVisible()
     await expect(page.locator('.tabbar')).toBeHidden()
     await page.getByRole('button', { name: '들어가기' }).click()
@@ -16,13 +16,13 @@ test.describe('인트로', () => {
     await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(300)
   })
   test('끝까지 두면 글자와 영상이 흐른 뒤 본문이 저절로 열린다', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/ceokim')
     await expect(page.locator('.ty .l')).toHaveText('CEO of', { timeout: 15_000 })
     await expect.poll(() => page.locator('.intro video').evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 9000 }).toBeGreaterThan(1)
     await expect(page.locator('.intro')).toBeHidden({ timeout: 32_000 })
   })
   test('스크롤하면 손으로 넘기고, 끝까지 내리면 들어간다', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/ceokim')
     await page.waitForTimeout(300)
     await page.mouse.move(600, 400)
     await page.mouse.wheel(0, 2400)
@@ -44,7 +44,7 @@ test.describe('인트로', () => {
   })
   test('영상을 받지 못해도 본문으로 들어간다', async ({ page }) => {
     await page.route('**/tk-intro-v3.mp4', (r) => r.fulfill({ status: 404, body: '' }))
-    await page.goto('/')
+    await page.goto('/ceokim')
     await expect(page.locator('.intro')).toBeHidden({ timeout: 25_000 })
   })
 })
@@ -100,7 +100,7 @@ test('연락처 파일과 QR', async ({ page }) => {
   await open(page)
   const [file] = await Promise.all([page.waitForEvent('download'), page.locator('.tabbar').getByText('연락처 저장').click()])
   expect(file.suggestedFilename().normalize('NFC')).toBe('김태경.vcf')
-  const r = await page.request.get('/contact.vcf')
+  const r = await page.request.get('/ceokim/contact.vcf')
   expect(r.headers()['content-type']).toContain('text/vcard')
   const body = await r.text()
   for (const s of ['BEGIN:VCARD\r\n', 'N:김;태경;;;', 'EMAIL:info@tkcnco.com', 'END:VCARD']) expect(body).toContain(s)
@@ -114,7 +114,7 @@ test('공유 기능이 없는 브라우저는 주소를 복사한다', async ({ 
   await open(page)
   await page.getByRole('button', { name: '공유하기' }).click()
   await expect(page.locator('.toast')).toHaveText('명함 주소를 복사했습니다')
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('http://127.0.0.1:3451/')
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('https://www.tkcnco.com/ceokim')
 })
 
 test('빠진 파일과 오류가 없다', async ({ page }) => {
@@ -144,7 +144,7 @@ test.describe('휴대폰', () => {
     await expect(cn).toHaveText('9 / 9')
   })
   test('손가락으로 밀어 인트로를 넘긴다', async ({ page, context }) => {
-    await page.goto('/')
+    await page.goto('/ceokim')
     await page.waitForTimeout(400)
     const c = await context.newCDPSession(page)
     const t = (type: string, y?: number) => c.send('Input.dispatchTouchEvent', { type: type as 'touchStart', touchPoints: y == null ? [] : [{ x: 190, y }] })

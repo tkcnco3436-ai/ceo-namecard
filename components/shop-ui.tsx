@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Offer, PackRow } from '@/lib/shop'
 import { cx } from '@/lib/cx'
+import { asset } from '@/lib/site'
 
 const won = (n: number) => n.toLocaleString('ko-KR') + '원'
 
@@ -130,8 +131,8 @@ export function BrandVideo({ file, name }: { file: string; name: string }) {
         loop
         playsInline
         preload={near && !off ? 'auto' : 'none'}
-        poster={`/video/${file}-poster.webp`}
-        src={near ? `/video/${file}.mp4` : undefined}
+        poster={asset(`/video/${file}-poster.webp`)}
+        src={near ? asset(`/video/${file}.mp4`) : undefined}
         aria-label={`${name} 브랜드 영상`}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}

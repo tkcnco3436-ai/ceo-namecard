@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { cx } from '@/lib/cx'
+import { asset } from '@/lib/site'
 import { useShell } from './shell'
 
 // 시간표: 영상 첫 장면 위에서 인사 글자 3막(각 2.2초)을 보여 준 뒤 영상이 흐른다.
@@ -16,7 +17,7 @@ const HOLD = BEAT * BEATS.length
 const WHEEL = 0.0042
 const PLAY = 'M7 4.5v15l12-7.5z'
 const PAUSE = 'M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z'
-const SRC = '/video/tk-intro-v3.mp4'
+const SRC = asset('/video/tk-intro-v3.mp4')
 
 const clamp = (n: number, a: number, b: number) => Math.max(a, Math.min(b, n))
 const ease = (t: number) => (t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t))
@@ -226,14 +227,14 @@ export function Intro() {
 
   return (
     <section ref={root} className={cx('intro', intro !== 'open' && 'shrink', intro === 'gone' && 'gone')} aria-label="대표 소개 영상">
-      <video ref={video} muted playsInline preload="metadata" poster="/video/tk-intro-v3-poster.webp" src={SRC} />
+      <video ref={video} muted playsInline preload="metadata" poster={asset('/video/tk-intro-v3-poster.webp')} src={SRC} />
       <div className="dim" />
       <div className="ty" aria-hidden="true">
         <span className="l" ref={left} />
         <span className="r" ref={right} />
       </div>
       <div className="meta">
-        <img src="/img/logo.svg" alt="taekyoung" />
+        <img src={asset('/img/logo.svg')} alt="taekyoung" />
         <span>Brand Film · 2026</span>
       </div>
       <div className="tx">

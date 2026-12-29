@@ -1,11 +1,12 @@
 import { CARD } from '@/data/card'
 import { BRANDS, SERVICES, type Link } from '@/data/brands'
 import { SHOP, type Item } from '@/lib/shop'
+import { asset } from '@/lib/site'
 import { BrandBlock, BrandVideo, Pack, Price, Row } from './shop-ui'
 
 const Head = ({ b, square }: { b: { logo: string; name: string; sub: string; desc: string }; square?: boolean }) => (
   <>
-    <img className={square ? 'lg sq' : 'lg'} src={b.logo} alt={b.name} />
+    <img className={square ? 'lg sq' : 'lg'} src={asset(b.logo)} alt={b.name} />
     <h3>{b.sub}</h3>
     <p className="ds">{b.desc}</p>
   </>
@@ -15,7 +16,7 @@ const Links = ({ links }: { links: Link[] }) => (
   <div className="go">
     {links.map((l) => (
       <a key={l.url} className="il" href={l.url} target="_blank" rel="noopener">
-        <img src={`/img/link/${l.icon}`} alt="" />
+        <img src={asset(`/img/link/${l.icon}`)} alt="" />
         <span>{l.label} ↗</span>
       </a>
     ))}
@@ -58,8 +59,8 @@ export function Brands() {
             {SERVICES.map((s) => (
               <div key={s.img} className="it">
                 <span className="ph1">
-                  <img src={`/img/service/${s.img}.webp`} alt={s.work} loading="lazy" />
-                  {s.hover && <img src={`/img/service/${s.img}-b.webp`} alt="" loading="lazy" />}
+                  <img src={asset(`/img/service/${s.img}.webp`)} alt={s.work} loading="lazy" />
+                  {s.hover && <img src={asset(`/img/service/${s.img}-b.webp`)} alt="" loading="lazy" />}
                 </span>
                 <span className="nm">{s.name}</span>
                 <span className="nt1">{s.what}</span>
@@ -105,7 +106,7 @@ export function Brands() {
 
         <BrandBlock head={<Head b={rental} />} links={<Links links={rental.links} />}>
           <div className="rt1">
-            <img src="/img/rental-cover.webp" alt="테블러 렌탈 현장" loading="lazy" />
+            <img src={asset('/img/rental-cover.webp')} alt="테블러 렌탈 현장" loading="lazy" />
           </div>
         </BrandBlock>
 

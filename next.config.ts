@@ -1,10 +1,15 @@
 import type { NextConfig } from 'next'
+import { BASE } from './lib/site'
 
 const config: NextConfig = {
+  basePath: BASE,
   devIndicators: false,
   poweredByHeader: false,
   outputFileTracingRoot: __dirname,
   turbopack: { root: __dirname },
+  async redirects() {
+    return [{ source: '/', destination: BASE, basePath: false, permanent: false }]
+  },
   async headers() {
     return [
       {
